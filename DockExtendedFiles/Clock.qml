@@ -2,18 +2,10 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-PanelWindow {
-    exclusionMode: ExclusionMode.Ignore
-    anchors {
-        top: true
-    }
-    implicitHeight: 400
-    implicitWidth: 600
-    color: "transparent"
 
     Item {
-    }
         Rectangle{
+            
             color: "black"
             implicitWidth: 200
             implicitHeight: 100
@@ -47,4 +39,4 @@ PanelWindow {
             }
         }
         }
-}
+    }

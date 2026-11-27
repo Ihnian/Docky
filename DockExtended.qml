@@ -12,6 +12,7 @@ PanelWindow {
     color: "transparent"
 
     Item {
+        anchors.fill: parent
         Rectangle {
 
             color: "#171717"
@@ -21,7 +22,19 @@ PanelWindow {
             bottomLeftRadius: 20
             bottomRightRadius: 20
         }
-        Clock{}
+        Clock{
+            anchors {
+                top: parent.top
+                right: parent.right
+                margins: 10
+            }
+        }
+        PowerMenu{
+            anchors {
+                bottom: parent.bottom
+                right: parent.right
+            }
+        }
     }
 
 }
