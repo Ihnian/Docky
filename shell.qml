@@ -3,5 +3,4 @@ import Quickshell.Io
 import QtQuick
 
 Scope {
-    DockExtended{}
 }
