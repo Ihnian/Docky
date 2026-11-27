@@ -3,7 +3,7 @@ import Quickshell.Io
 import QtQuick
 
 PanelWindow {
-    
+    exclusionMode: ExclusionMode.Ignore
     anchors {
         top: true
     }
