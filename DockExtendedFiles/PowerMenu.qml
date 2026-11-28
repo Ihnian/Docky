@@ -3,6 +3,18 @@ import Quickshell.Io
 import QtQuick
 import "Scripts"
 Item{
+    Process {
+        id: poweroff
+        command: ["systemctl", "poweroff"]
+    }
+    Process {
+        id: reboot
+        command: ["systemctl", "reboot"]
+    }
+    Process {
+        id: logout
+        command: ["loginctl", "kill-user $USER"]
+    }
     Rectangle{
         implicitWidth: 200
         implicitHeight: 250
@@ -29,6 +41,12 @@ Item{
                 font.pointSize: 15
                 anchors.centerIn: parent
             }
+            MouseArea{
+                anchors.fill: parent
+                onClicked: {
+                    poweroff.running = true
+                }
+            }
         }
         Rectangle{
             implicitWidth: 160
@@ -38,8 +56,44 @@ Item{
             anchors {
                 top: parent.top
                 right: parent.right
-                topMargin: 75
                 margins: 20
+                topMargin: 75
+            }
+            Text{
+                text: "Reboot ⟳"
+                color: "White"
+                font.pointSize: 15
+                anchors.centerIn: parent
+            }
+            MouseArea{
+                anchors.fill: parent
+                onClicked: {
+                    reboot.running = true
+                }
+            }
+        }
+        Rectangle{
+            implicitWidth: 160
+            implicitHeight: 40
+            color: "#171717"
+            radius: 50
+            anchors {
+                top: parent.top
+                right: parent.right
+                margins: 20
+                topMargin: 130
+            }
+            Text{
+                text: "Log out"
+                color: "White"
+                font.pointSize: 15
+                anchors.centerIn: parent
+            }
+            MouseArea{
+                anchors.fill: parent
+                onClicked: {
+                    logout.running = true
+                }
             }
         }
     }
