@@ -2,14 +2,15 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 import "../Scripts/PowerCommands.sh" as PowerCommands
+
 Item{
     Process {
         id: poweroff
-        command: ["systemctl", "poweroff"]
+        command: ["bash", Quickshell.shellDir  + "/Scripts/PowerCommands.sh", "shutdown"]
     }
     Process {
         id: reboot
-        command: ["systemctl", "reboot"]
+        command: ["bash", Quickshell.shellDir  + "/Scripts/PowerCommands.sh", "restart"]
     }
     Process {
         id: logout
