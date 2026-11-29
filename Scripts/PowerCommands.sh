@@ -12,4 +12,6 @@ function logout() {
 function lock(){
     hyprlock
 }
+
+
 "$1"

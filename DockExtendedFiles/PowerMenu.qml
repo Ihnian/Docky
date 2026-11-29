@@ -14,11 +14,11 @@ Item{
     }
     Process {
         id: logout
-        command: ["bash", "/home/ruru/.config/quickshell/Scripts/PowerCommands.sh", "logout"]
+        command: ["bash", Quickshell.shellDir  + "/Scripts/PowerCommands.sh", "logout"]
     }
     Process {
         id: lock
-        command: ["bash", "/home/ruru/.config/quickshell/Scripts/PowerCommands.sh", "lock"]
+        command: ["bash", Quickshell.shellDir  + "/Scripts/PowerCommands.sh", "lock"]
     }
     Rectangle{
         implicitWidth: 200
