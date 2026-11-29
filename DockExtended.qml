@@ -35,6 +35,13 @@ PanelWindow {
                 right: parent.right
             }
         }
+        TrayApps{
+            anchors {
+                top: parent.top
+                left: parent.left
+                margins: 10
+            }
+        }
         Rectangle {
             color : "black"
             implicitWidth: 50
