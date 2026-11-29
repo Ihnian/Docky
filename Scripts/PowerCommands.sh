@@ -9,5 +9,7 @@ function shutdown() {
 function logout() {
     loginctl kill-user "$USER"
 }
-
+function lock(){
+    hyprlock
+}
 "$1"

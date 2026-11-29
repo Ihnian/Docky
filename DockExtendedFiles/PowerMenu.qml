@@ -16,6 +16,10 @@ Item{
         id: logout
         command: ["bash", "/home/ruru/.config/quickshell/Scripts/PowerCommands.sh", "logout"]
     }
+    Process {
+        id: lock
+        command: ["bash", "/home/ruru/.config/quickshell/Scripts/PowerCommands.sh", "lock"]
+    }
     Rectangle{
         implicitWidth: 200
         implicitHeight: 250
@@ -94,6 +98,30 @@ Item{
                 anchors.fill: parent
                 onClicked: {
                     logout.running = true
+                }
+            }
+        }
+        Rectangle{
+            implicitWidth: 160
+            implicitHeight: 40
+            color: "#171717"
+            radius: 50
+            anchors {
+                top: parent.top
+                right: parent.right
+                margins: 20
+                topMargin: 185
+            }
+            Text{
+                text: "Lock screen"
+                color: "White"
+                font.pointSize: 15
+                anchors.centerIn: parent
+            }
+            MouseArea{
+                anchors.fill: parent
+                onClicked: {
+                    lock.running = true
                 }
             }
         }
