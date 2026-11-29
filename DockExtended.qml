@@ -35,6 +35,23 @@ PanelWindow {
                 right: parent.right
             }
         }
+        Rectangle {
+            color : "black"
+            implicitWidth: 50
+            anchors {
+                top: parent.top
+                left: parent.left
+                bottom: parent.bottom
+                margins: 10
+            }
+            radius : 20
+            Text {
+                text: "⬅"
+                font.pointSize: 35
+                color: "white"
+                anchors.centerIn: parent
+            }
+        }
     }
 
 }
