@@ -1,7 +1,7 @@
 import Quickshell
 import Quickshell.Io
 import QtQuick
-import "Scripts"
+import "../Scripts/PowerCommands.sh" as PowerCommands
 Item{
     Process {
         id: poweroff
@@ -13,7 +13,7 @@ Item{
     }
     Process {
         id: logout
-        command: ["loginctl", "kill-user $USER"]
+        command: ["bash", "/home/ruru/.config/quickshell/Scripts/PowerCommands.sh", "logout"]
     }
     Rectangle{
         implicitWidth: 200
