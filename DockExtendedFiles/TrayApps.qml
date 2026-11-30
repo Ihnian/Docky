@@ -18,6 +18,9 @@ import QtQuick.Layouts
             }
             radius: 20 
             Row {
+                QsMenuAnchor{
+                    id: menuarchons
+                }
                 spacing: 8
                 Repeater {
                     model: SystemTray.items
@@ -41,7 +44,9 @@ import QtQuick.Layouts
                                 if (mouse.button === Qt.RightButton)
                                     modelData.activate()
                                 else if (mouse.button === Qt.LeftButton)
-                                    modelData.secondaryActivate()
+                                    menuarchons.menu = trayItem.modelData.menu
+                                    menuarchons.anchor.item = trayItem
+                                    menuarchons.open()
                             }
                         }
                     }
