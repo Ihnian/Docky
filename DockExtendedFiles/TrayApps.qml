@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import Quickshell.Services.SystemTray
 
 
     Item {
@@ -16,5 +17,11 @@ import QtQuick
                 margins: 10
             }
             radius: 20 
+        }
+        ShellRoot {
+            Variants {
+                model: SystemTray.items
+                
+            }
         }
     }
