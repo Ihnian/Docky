@@ -6,7 +6,6 @@ import QtQuick.Layouts
 
     Item {
         Rectangle{
-            
             color: "black"
             implicitWidth: 300
             implicitHeight: 100
@@ -18,40 +17,23 @@ import QtQuick.Layouts
             }
             radius: 20 
             Row {
-                QsMenuAnchor{
-                    id: menuarchons
-                }
-                spacing: 8
+                spacing: 4
                 Repeater {
                     model: SystemTray.items
-
-                    delegate: Item {
-                        required property var modelData
+                    Item{
                         width: 24
                         height: 24
-
                         Image {
                             anchors.fill: parent
                             source: modelData.icon
-                            sourceSize.width: 24
-                            sourceSize.height: 24
+                            sourceSize.width: 20
+                            sourceSize.height: 20
                             fillMode: Image.PreserveAspectFit
-                        }
-                        MouseArea{
-                            acceptedButtons: Qt.RightButton
-                            
-                            onClicked: mouse => {
-                                if (mouse.button === Qt.RightButton)
-                                    modelData.activate()
-                                else if (mouse.button === Qt.LeftButton)
-                                    menuarchons.menu = trayItem.modelData.menu
-                                    menuarchons.anchor.item = trayItem
-                                    menuarchons.open()
-                            }
+                            smooth: true
                         }
                     }
                 }
-            }
+        }
         }
         
     }
