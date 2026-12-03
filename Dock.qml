@@ -3,7 +3,7 @@ import Quickshell.Io
 import QtQuick
 
 PanelWindow {
-    exclusionMode: ExclusionMode.Ignore
+    exclusionMode: hoverHandler.hovered ? ExclusionMode.Auto : ExclusionMode.Ignore
     anchors {
         top: true
     }
@@ -46,6 +46,19 @@ PanelWindow {
 
             onTriggered: dateProc.running = true
 
+        }
+    }
+    LazyLoader {
+        id: dockextendedloader
+        active: false
+
+        DockExtended{ id: dockextended}
+    }
+    MouseArea{
+        hoverEnabled: true
+        anchors.fill: parent
+        onClicked: {
+            dockextendedloader.active = !dockextendedloader.active
         }
     }
 }
