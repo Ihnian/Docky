@@ -48,6 +48,7 @@ import Quickshell.DBusMenu
                                     modelData.activate() 
                                 else
                                     menuop.menu = modelData.menu
+                                    menuop.anchor.item = item
                                     menuop.open()
                             }
                         }
