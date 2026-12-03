@@ -31,6 +31,18 @@ import QtQuick.Layouts
                             fillMode: Image.PreserveAspectFit
                             smooth: true
                         }
+                        MouseArea{
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton
+
+                            onClicked: function(mouse) {
+                                if (mouse.button === Qt.LeftButton)
+                                    modelData.activate()
+                                else
+                                    modelData.contextMenu()
+                            }
+                        }
                     }
                 }
         }
