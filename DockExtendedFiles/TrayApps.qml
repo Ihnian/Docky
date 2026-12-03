@@ -3,7 +3,7 @@ import Quickshell.Io
 import QtQuick
 import Quickshell.Services.SystemTray
 import QtQuick.Layouts
-
+import Quickshell.DBusMenu
     Item {
         Rectangle{
             color: "black"
@@ -18,7 +18,12 @@ import QtQuick.Layouts
             radius: 20 
             Row {
                 spacing: 4
+                QsMenuOpener {
+                    id: menuop
+                    menu: trayit.menu
+                }
                 Repeater {
+                    id: trayit
                     model: SystemTray.items
                     Item{
                         width: 24
@@ -40,7 +45,7 @@ import QtQuick.Layouts
                                 if (mouse.button === Qt.LeftButton)
                                     modelData.activate()
                                 else
-                                    modelData.contextMenu()
+                                    menuop.open(modelData)
                             }
                         }
                     }
