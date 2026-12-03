@@ -1,9 +1,11 @@
+//@ pragma UseQApplication
 import Quickshell
 import Quickshell.Io
 import QtQuick
 import Quickshell.Services.SystemTray
 import QtQuick.Layouts
 import Quickshell.DBusMenu
+//@ pragma UseQApplication
     Item {
         Rectangle{
             color: "black"
@@ -18,12 +20,8 @@ import Quickshell.DBusMenu
             radius: 20 
             Row {
                 spacing: 4
-                QsMenuOpener {
-                    id: menuop
-                    menu: trayit.menu
-                }
                 Repeater {
-                    id: trayit
+                    id: item
                     model: SystemTray.items
                     Item{
                         width: 24
@@ -36,6 +34,10 @@ import Quickshell.DBusMenu
                             fillMode: Image.PreserveAspectFit
                             smooth: true
                         }
+                         QsMenuAnchor {
+                            id: menuop
+                            anchor.window: parentwindow
+                        }
                         MouseArea{
                             anchors.fill: parent
                             hoverEnabled: true
@@ -43,9 +45,10 @@ import Quickshell.DBusMenu
 
                             onClicked: function(mouse) {
                                 if (mouse.button === Qt.LeftButton)
-                                    modelData.activate()
+                                    modelData.activate() 
                                 else
-                                    menuop.open(modelData)
+                                    menuop.menu = modelData.menu
+                                    menuop.open()
                             }
                         }
                     }
