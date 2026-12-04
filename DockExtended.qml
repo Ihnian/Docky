@@ -3,16 +3,20 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 import "DockExtendedFiles"
+
 PanelWindow {
     id: ext
     exclusionMode: ExclusionMode.Ignore
+
     anchors {
         top: true
     }
     implicitHeight: 400
     implicitWidth: 600
     color: "transparent"
+
     signal close()
+
     HoverHandler{
         onHoveredChanged: {
             if (!hovered) {
@@ -20,6 +24,7 @@ PanelWindow {
             }
         }
     }
+    
     Item {
         anchors.fill: parent
         Rectangle {

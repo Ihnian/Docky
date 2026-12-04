@@ -3,6 +3,7 @@ import Quickshell.Io
 import QtQuick
 
 PanelWindow {
+
     exclusionMode: hoverHandler.hovered ? ExclusionMode.Auto : ExclusionMode.Ignore
     anchors {
         top: true
@@ -10,6 +11,7 @@ PanelWindow {
     implicitHeight: hoverHandler.hovered ? 30 : 10 
     implicitWidth: 150
     color: "transparent"
+
     HoverHandler{
         id: hoverHandler
     }
@@ -31,6 +33,7 @@ PanelWindow {
         anchors.centerIn: parent
         color: "White"
         font.pointSize: 15
+
         Process {
             id: dateProc
             command: ["date", "+%R"]
@@ -39,6 +42,7 @@ PanelWindow {
                 onStreamFinished: clock.text = this.text
             }
         }
+        
         Timer {
             interval: 1000
             running: true
