@@ -45,20 +45,6 @@ PanelWindow {
             repeat: true
 
             onTriggered: dateProc.running = true
-
-        }
-    }
-    LazyLoader {
-        id: dockextendedloader
-        active: false
-
-        DockExtended{ id: dockextended}
-    }
-    MouseArea{
-        hoverEnabled: true
-        anchors.fill: parent
-        onClicked: {
-            dockextendedloader.active = !dockextendedloader.active
         }
     }
 }

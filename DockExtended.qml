@@ -4,6 +4,7 @@ import Quickshell.Io
 import QtQuick
 import "DockExtendedFiles"
 PanelWindow {
+    id: ext
     exclusionMode: ExclusionMode.Ignore
     anchors {
         top: true
@@ -11,7 +12,14 @@ PanelWindow {
     implicitHeight: 400
     implicitWidth: 600
     color: "transparent"
-
+    signal close()
+    HoverHandler{
+        onHoveredChanged: {
+            if (!hovered) {
+                ext.close()
+            }
+        }
+    }
     Item {
         anchors.fill: parent
         Rectangle {
