@@ -11,7 +11,6 @@ ShellRoot{
                 hoverEnabled: true
                 onClicked: {
                     dockextendedloader.active = !dockextendedloader.active
-                    console.log("ping")
                 }
             }
         }
