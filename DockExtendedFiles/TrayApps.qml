@@ -5,7 +5,10 @@ import QtQuick
 import Quickshell.Services.SystemTray
 import QtQuick.Layouts
 import Quickshell.DBusMenu
+
 Item {
+    id: root
+    property bool isVisible: false
     Rectangle{
         color: "black"
         implicitWidth: 300
@@ -33,9 +36,12 @@ Item {
                         fillMode: Image.PreserveAspectFit
                         smooth: true
                     }
-                        QsMenuAnchor {
+                    QsMenuAnchor {
                         id: menuop
-                        anchor.window: parentwindow
+                        anchor.window: parent
+                        onClosed: {
+                            root.isVisible = false
+                        }
                     }
                     MouseArea{
                         anchors.fill: parent
@@ -49,6 +55,7 @@ Item {
                                 menuop.menu = modelData.menu
                                 menuop.anchor.item = item
                                 menuop.open()
+                                root.isVisible = true
                         }
                     }
                 }

@@ -5,7 +5,7 @@ import QtQuick
 import "DockExtendedFiles"
 
 PanelWindow {
-    id: ext
+    id: dockExtended
     exclusionMode: ExclusionMode.Ignore
 
     anchors {
@@ -19,8 +19,8 @@ PanelWindow {
 
     HoverHandler{
         onHoveredChanged: {
-            if (!hovered) {
-                ext.close()
+            if (!hovered && !trayApps.isVisible) {
+                dockExtended.close()
             }
         }
     }
@@ -50,6 +50,7 @@ PanelWindow {
             }
         }
         TrayApps{
+            id: trayApps
             anchors {
                 top: parent.top
                 left: parent.left
