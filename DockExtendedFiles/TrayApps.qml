@@ -12,7 +12,7 @@ Item {
     Rectangle{
         color: "black"
         implicitWidth: 300
-        implicitHeight: 100
+        implicitHeight: 110
         anchors {
             top: parent.top
             left: parent.left

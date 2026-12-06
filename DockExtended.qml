@@ -57,6 +57,13 @@ PanelWindow {
                 margins: 10
             }
         }
+        VolumeControl{
+            anchors {
+                bottom: parent.bottom
+                left: parent.left
+                margins: 10
+            }
+        }
         Rectangle {
             color : "black"
             implicitWidth: 50
