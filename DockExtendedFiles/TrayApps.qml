@@ -26,13 +26,13 @@ Item {
                 id: item
                 model: SystemTray.items
                 Item{
-                    width: 24
-                    height: 24
+                    width: 36
+                    height: 36
                     Image {
                         anchors.fill: parent
                         source: modelData.icon
-                        sourceSize.width: 20
-                        sourceSize.height: 20
+                        sourceSize.width: 25
+                        sourceSize.height: 25
                         fillMode: Image.PreserveAspectFit
                         smooth: true
                     }
