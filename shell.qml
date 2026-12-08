@@ -4,6 +4,7 @@ import Quickshell.Io
 import QtQuick
 
 ShellRoot{
+    
     Scope{
         Dock{
             MouseArea{

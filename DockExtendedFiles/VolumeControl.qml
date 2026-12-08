@@ -7,6 +7,7 @@ Item {
         color: "black"
         implicitWidth: 300
         implicitHeight: 240
+        radius: 20
         anchors {
             bottom: parent.bottom
             left: parent.left
@@ -14,6 +15,5 @@ Item {
             bottomMargin: 10
             margins: 10
         }
-        radius: 20
     }
 }
