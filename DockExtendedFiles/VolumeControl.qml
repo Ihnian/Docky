@@ -22,17 +22,16 @@ Item {
             implicitWidth: 140
             radius: 50
             anchors {
-                bottom: parent.top
-                left: parent.left
+                top: parent.top
+                right: parent.right
+                margins: 20
             }
-        }
-        Slider{
-            from: 1
-            value: 25
-            to: 150
             Text{
                 color: "white"
-                text: parseInt(parent.value)
+                text: "test"
+                anchors{
+                    centerIn: parent
+                }
             }
         }
     }
