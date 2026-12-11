@@ -60,6 +60,7 @@ PanelWindow {
         VolumeControl{
             anchors {
                 bottom: parent.bottom
+                top: parent.top
                 left: parent.left
                 margins: 10
             }

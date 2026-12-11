@@ -16,15 +16,24 @@ Item {
             bottomMargin: 10
             margins: 10
         }
+        Rectangle{
+            color: "#171717"
+            implicitHeight: 30
+            implicitWidth: 140
+            radius: 50
+            anchors {
+                bottom: parent.top
+                left: parent.left
+            }
+        }
         Slider{
-            id: slider1
             from: 1
             value: 25
             to: 150
-        }
-        Text{
-            color: "white"
-            text: parseInt(slider1.value)
+            Text{
+                color: "white"
+                text: parseInt(parent.value)
+            }
         }
     }
 }
