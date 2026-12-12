@@ -57,7 +57,7 @@ PanelWindow {
                 margins: 10
             }
         }
-        VolumeControl{
+        MusicPanel{
             anchors {
                 bottom: parent.bottom
                 top: parent.top

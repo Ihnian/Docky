@@ -4,8 +4,11 @@ import QtQuick
 import QtQuick.Controls
 
 Item {
+    id: root
+    implicitWidth: 300
+    implicitHeight: 240
     Rectangle{
-        id: root
+        id: rootBox
         color: "#BDBDBD"
         implicitWidth: 300
         implicitHeight: 240
@@ -44,20 +47,47 @@ Item {
             }
         }
         Rectangle{
-            id: cava
+            anchors.margins: 8
             color: "#333333"
             implicitHeight: 80
             implicitWidth: 280
-            radius: 20
-            anchors {
+            anchors{
                 bottom: parent.bottom
                 left: parent.left
-                
+
                 margins: 10
             }
-            Text{
-                anchors.centerIn: parent
-                text: "test"
+            radius: 20
+
+            Row {
+                anchors.fill: parent
+                anchors.margins: 14
+                spacing: 3
+
+                Repeater {
+                    model: Cava.barLevels
+
+                    Item{
+                        id: barCons
+                        width: (parent.width - (parent.spacing * (Cava.barCount - 1))) / Cava.barCount
+                        height: parent.height
+
+                        Rectangle {
+                            anchors.bottom: parent.bottom
+                            width: parent.width
+                            height: Math.max(width, parent.height * modelData)
+                            radius: width / 2
+                            color: "white"
+
+                            Behavior on height {
+                                NumberAnimation {
+                                    duration: 50
+                                    easing.type: Easing.OutQuad
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
         Rectangle{
