@@ -55,10 +55,14 @@ Item {
                 
                 margins: 10
             }
+            Text{
+                anchors.centerIn: parent
+                text: "test"
+            }
         }
         Rectangle{
             id: buttons
-            color: "#333333"
+            color: "transparent"
             implicitHeight: 80
             implicitWidth: 130
             radius: 20
