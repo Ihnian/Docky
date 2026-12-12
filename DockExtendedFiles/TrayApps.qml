@@ -10,7 +10,7 @@ Item {
     id: root
     property bool isVisible: false
     Rectangle{
-        color: "black"
+        color: "#BDBDBD"
         implicitWidth: 300
         implicitHeight: 110
         anchors {

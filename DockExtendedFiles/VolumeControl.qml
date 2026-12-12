@@ -6,7 +6,7 @@ import QtQuick.Controls
 Item {
     Rectangle{
         id: root
-        color: "black"
+        color: "#BDBDBD"
         implicitWidth: 300
         implicitHeight: 240
         radius: 20
@@ -19,7 +19,7 @@ Item {
         }
         Rectangle{
             id: swap
-            color: "#171717"
+            color: "#333333"
             implicitHeight: 30
             implicitWidth: 280
             radius: 50
@@ -32,7 +32,7 @@ Item {
         }
         Rectangle{
             id: icon
-            color: "#171717"
+            color: "#333333"
             implicitHeight: 90
             implicitWidth: 280
             radius: 20
@@ -45,7 +45,7 @@ Item {
         }
         Rectangle{
             id: cava
-            color: "#171717"
+            color: "#333333"
             implicitHeight: 80
             implicitWidth: 280
             radius: 20
@@ -58,7 +58,7 @@ Item {
         }
         Rectangle{
             id: buttons
-            color: "black"
+            color: "#333333"
             implicitHeight: 80
             implicitWidth: 130
             radius: 20

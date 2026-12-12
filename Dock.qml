@@ -19,7 +19,7 @@ PanelWindow {
     Item {
         Rectangle {
 
-            color: "#171717"
+            color: "#FFFFFF"
             implicitWidth: 150
             implicitHeight: hoverHandler.hovered ? 30 : 10 
             
@@ -31,7 +31,7 @@ PanelWindow {
         visible: hoverHandler.hovered
         id: clock
         anchors.centerIn: parent
-        color: "White"
+        color: '#333333'
         font.pointSize: 15
 
         Process {

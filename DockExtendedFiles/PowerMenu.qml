@@ -24,7 +24,7 @@ Item{
         implicitWidth: 200
         implicitHeight: 250
         radius: 20
-        color: "black"
+        color: "#BDBDBD"
         anchors {
             bottom: parent.bottom
             right: parent.right
@@ -33,7 +33,7 @@ Item{
         Rectangle{
             implicitWidth: 160
             implicitHeight: 40
-            color: "#171717"
+            color: "#333333"
             radius: 50
             anchors {
                 top: parent.top
@@ -56,7 +56,7 @@ Item{
         Rectangle{
             implicitWidth: 160
             implicitHeight: 40
-            color: "#171717"
+            color: "#333333"
             radius: 50
             anchors {
                 top: parent.top
@@ -80,7 +80,7 @@ Item{
         Rectangle{
             implicitWidth: 160
             implicitHeight: 40
-            color: "#171717"
+            color: "#333333"
             radius: 50
             anchors {
                 top: parent.top
@@ -104,7 +104,7 @@ Item{
         Rectangle{
             implicitWidth: 160
             implicitHeight: 40
-            color: "#171717"
+            color: "#333333"
             radius: 50
             anchors {
                 top: parent.top

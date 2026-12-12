@@ -29,7 +29,7 @@ PanelWindow {
         anchors.fill: parent
         Rectangle {
 
-            color: "#171717"
+            color: "#FFFFFF"
             implicitWidth: 600
             implicitHeight: 400
             
@@ -66,7 +66,7 @@ PanelWindow {
             }
         }
         Rectangle {
-            color : "black"
+            color : "#333333"
             implicitWidth: 50
             anchors {
                 top: parent.top

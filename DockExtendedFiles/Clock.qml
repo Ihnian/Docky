@@ -5,7 +5,7 @@ import QtQuick
 Item {
     Rectangle{
         
-        color: "black"
+        color: "#BDBDBD"
         implicitWidth: 200
         implicitHeight: 100
         anchors {
@@ -17,8 +17,8 @@ Item {
         Text {
             id: clock
             anchors.centerIn: parent
-            color: "White"
-            font.pointSize: 15
+            color: "#333333"
+            font.pointSize: 25
             Process {
                 id: dateProc
                 command: ["date", "+%R"]
