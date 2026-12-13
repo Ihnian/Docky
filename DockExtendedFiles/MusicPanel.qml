@@ -4,6 +4,18 @@ import QtQuick
 import QtQuick.Controls
 
 Item {
+    Process {
+        id: playPause
+        command: ["bash", "/home/ruru/.config/quickshell/Scripts/AudioControll.sh", "PlayPause"]
+    }
+    Process {
+        id: previous
+        command: ["bash", "/home/ruru/.config/quickshell/Scripts/AudioControll.sh", "Previous"]
+    }
+    Process {
+        id: next
+        command: ["bash", "/home/ruru/.config/quickshell/Scripts/AudioControll.sh", "Next"]
+    }
     id: root
     implicitWidth: 300
     implicitHeight: 240
@@ -79,7 +91,7 @@ Item {
                             radius: width / 2
                             color: "white"
 
-                            Behavior on height {
+                            Behavior on implicitHeight{
                                 NumberAnimation {
                                     duration: 50
                                     easing.type: Easing.OutQuad
@@ -92,7 +104,7 @@ Item {
         }
         Rectangle{
             id: buttons
-            color: "transparent"
+            color: "yellow"
             implicitHeight: 80
             implicitWidth: 130
             radius: 20
@@ -101,6 +113,75 @@ Item {
                 right: parent.right
                 topMargin: 55
                 margins: 20
+            }
+            Rectangle {
+                color: "black"
+                implicitHeight: 30
+                implicitWidth: 30
+                anchors {
+                    top: parent.top
+                    right: parent.right
+                    topMargin: 55
+                    margins: 20
+                }
+                MouseArea{
+                anchors.fill: parent
+                    onClicked: {
+                        playPause.running = true
+                    }
+                }
+                Text{
+                    anchors.centerIn: parent
+                    color: "white"
+                    text: "▶"
+                    font.pointSize: 15
+                }
+            }
+            Rectangle {
+                color: "black"
+                implicitHeight: 30
+                implicitWidth: 30
+                anchors {
+                    top: parent.top
+                    left: parent.left
+                    topMargin: 55
+                    margins: 20
+                }
+                MouseArea{
+                anchors.fill: parent
+                    onClicked: {
+                        next.running = true
+                    }
+                }
+                Text{
+                    anchors.centerIn: parent
+                    color: "white"
+                    text: "⏭"
+                    font.pointSize: 15
+                }
+            }
+            Rectangle {
+                color: "black"
+                implicitHeight: 30
+                implicitWidth: 30
+                anchors {
+                    bottom: parent.bottom
+                    left: parent.left
+                    topMargin: 55
+                    margins: 20
+                }
+                MouseArea{
+                anchors.fill: parent
+                    onClicked: {
+                        previous.running = true
+                    }
+                }
+                Text{
+                    anchors.centerIn: parent
+                    color: "white"
+                    text: "⏮"
+                    font.pointSize: 15
+                }
             }
         }
     }
