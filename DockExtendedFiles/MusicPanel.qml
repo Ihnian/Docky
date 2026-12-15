@@ -2,20 +2,9 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 import QtQuick.Controls
+import Quickshell.Services.Mpris
 
 Item {
-    Process {
-        id: playPause
-        command: ["bash", "/home/ruru/.config/quickshell/Scripts/AudioControll.sh", "PlayPause"]
-    }
-    Process {
-        id: previous
-        command: ["bash", "/home/ruru/.config/quickshell/Scripts/AudioControll.sh", "Previous"]
-    }
-    Process {
-        id: next
-        command: ["bash", "/home/ruru/.config/quickshell/Scripts/AudioControll.sh", "Next"]
-    }
     id: root
     implicitWidth: 300
     implicitHeight: 240
@@ -127,7 +116,31 @@ Item {
                 MouseArea{
                 anchors.fill: parent
                     onClicked: {
-                        playPause.running = true
+                        Mpris.players.values[0]?.next()
+                    }
+                }
+                Text{
+                    anchors.centerIn: parent
+                    color: "white"
+                    text: "⏭"
+                    font.pointSize: 15
+                }
+            }
+            Rectangle {
+                color: "black"
+                implicitHeight: 30
+                implicitWidth: 30
+                anchors {
+                    top: parent.top
+                    right: parent.right
+                    topMargin: 55
+                    margins: 20
+                    rightMargin: 55
+                }
+                MouseArea{
+                anchors.fill: parent
+                    onClicked: {
+                        Mpris.players.values[0]?.togglePlaying()
                     }
                 }
                 Text{
@@ -143,37 +156,15 @@ Item {
                 implicitWidth: 30
                 anchors {
                     top: parent.top
-                    left: parent.left
+                    right: parent.right
                     topMargin: 55
-                    margins: 20
+
+                    rightMargin: 90
                 }
                 MouseArea{
                 anchors.fill: parent
                     onClicked: {
-                        next.running = true
-                    }
-                }
-                Text{
-                    anchors.centerIn: parent
-                    color: "white"
-                    text: "⏭"
-                    font.pointSize: 15
-                }
-            }
-            Rectangle {
-                color: "black"
-                implicitHeight: 30
-                implicitWidth: 30
-                anchors {
-                    bottom: parent.bottom
-                    left: parent.left
-                    topMargin: 55
-                    margins: 20
-                }
-                MouseArea{
-                anchors.fill: parent
-                    onClicked: {
-                        previous.running = true
+                        Mpris.players.values[0]?.previous()
                     }
                 }
                 Text{
