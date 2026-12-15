@@ -38,7 +38,7 @@ Item {
             id: icon
             color: "#333333"
             implicitHeight: 90
-            implicitWidth: 280
+            implicitWidth: 140
             radius: 20
             anchors {
                 top: parent.top
@@ -46,6 +46,14 @@ Item {
                 topMargin: 50
                 margins: 10
             }
+            clip: true
+            Image {
+                anchors.fill: parent
+                source: Mpris.players.values[0].trackArtUrl
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+            }
+            
         }
         Rectangle{
             anchors.margins: 8
@@ -93,7 +101,7 @@ Item {
         }
         Rectangle{
             id: buttons
-            color: "yellow"
+            color: "#BDBDBD"
             implicitHeight: 80
             implicitWidth: 130
             radius: 20
