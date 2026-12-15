@@ -3,6 +3,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Controls
 import Quickshell.Services.Mpris
+import Quickshell.Widgets
 
 Item {
     id: root
@@ -34,7 +35,7 @@ Item {
                 margins: 10
             }
         }
-        Rectangle{
+        ClippingRectangle {
             id: icon
             color: "#333333"
             implicitHeight: 90
@@ -48,10 +49,10 @@ Item {
             }
             clip: true
             Image {
-                anchors.fill: parent
                 source: Mpris.players.values[0].trackArtUrl
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
+                layer.enabled: true
             }
             
         }
