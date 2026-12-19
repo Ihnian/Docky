@@ -37,7 +37,7 @@ Item {
         }
         ClippingRectangle {
             id: icon
-            color: "transparent"
+            color: "black"
             implicitHeight: 90
             implicitWidth: 140
             radius: 20
@@ -47,13 +47,12 @@ Item {
                 topMargin: 50
                 margins: 10
             }
-            clip: true
             Image {
                 source: Mpris.players.values[0].trackArtUrl
-                fillMode: Image.PreserveAspectFit
+                fillMode: Image.PreserveAspectCrop
                 asynchronous: true
                 layer.enabled: true
-                clip: true
+                height: 90
             }
             
         }
