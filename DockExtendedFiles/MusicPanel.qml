@@ -35,8 +35,9 @@ Item {
                 margins: 10
             }
         }
-        Rectangle {
+        ClippingRectangle {
             id: icon
+            color: "transparent"
             implicitHeight: 90
             implicitWidth: 140
             radius: 20
@@ -52,11 +53,7 @@ Item {
                 fillMode: Image.PreserveAspectFit
                 asynchronous: true
                 layer.enabled: true
-                onStatusChanged: {
-                    console.log("Image status:", status)
-                    console.log("Image size:", implicitWidth, implicitHeight)
-                    console.log("Painted:", paintedWidth, paintedHeight)
-                }
+                clip: true
             }
             
         }
