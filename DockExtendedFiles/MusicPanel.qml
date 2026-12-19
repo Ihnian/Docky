@@ -35,9 +35,8 @@ Item {
                 margins: 10
             }
         }
-        ClippingRectangle {
+        Rectangle {
             id: icon
-            color: "#333333"
             implicitHeight: 90
             implicitWidth: 140
             radius: 20
@@ -50,9 +49,14 @@ Item {
             clip: true
             Image {
                 source: Mpris.players.values[0].trackArtUrl
-                fillMode: Image.PreserveAspectCrop
+                fillMode: Image.PreserveAspectFit
                 asynchronous: true
                 layer.enabled: true
+                onStatusChanged: {
+                    console.log("Image status:", status)
+                    console.log("Image size:", implicitWidth, implicitHeight)
+                    console.log("Painted:", paintedWidth, paintedHeight)
+                }
             }
             
         }
