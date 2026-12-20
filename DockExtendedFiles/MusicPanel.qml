@@ -54,7 +54,6 @@ Item {
                 layer.enabled: true
                 height: 90
             }
-            
         }
         Rectangle{
             anchors.margins: 8
