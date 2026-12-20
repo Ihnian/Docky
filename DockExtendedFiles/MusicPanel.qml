@@ -37,7 +37,7 @@ Item {
         }
         ClippingRectangle {
             id: icon
-            color: "black"
+            color: "transparent"
             implicitHeight: 90
             implicitWidth: 140
             radius: 20
@@ -53,6 +53,7 @@ Item {
                 asynchronous: true
                 layer.enabled: true
                 height: 90
+                width: 140
             }
         }
         Rectangle{
