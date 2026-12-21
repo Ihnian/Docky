@@ -22,6 +22,8 @@ Item {
             bottomMargin: 10
             margins: 10
         }
+
+
         Rectangle{
             id: swap
             color: "#333333"
@@ -35,6 +37,8 @@ Item {
                 margins: 10
             }
         }
+
+
         ClippingRectangle {
             id: icon
             color: "transparent"
@@ -56,7 +60,10 @@ Item {
                 width: 140
             }
         }
+
+
         Rectangle{
+            id: cavaSupport
             anchors.margins: 8
             color: "#333333"
             implicitHeight: 80
@@ -100,8 +107,21 @@ Item {
                 }
             }
         }
+
+
         Rectangle{
             id: buttons
+
+            property var activePlayer: {
+                const players = Mpris.players.values
+
+                for (const player of players) {
+                    if (player.playbackState === MprisPlaybackState.isPlaying) {
+                        return player
+                    }
+                }
+                return null
+            }
             color: "#BDBDBD"
             implicitHeight: 80
             implicitWidth: 130
@@ -112,6 +132,7 @@ Item {
                 topMargin: 55
                 margins: 20
             }
+
             Rectangle {
                 color: "black"
                 implicitHeight: 30
@@ -125,7 +146,7 @@ Item {
                 MouseArea{
                 anchors.fill: parent
                     onClicked: {
-                        Mpris.players.values[0]?.next()
+                        activePlayer?.next()
                     }
                 }
                 Text{
@@ -135,6 +156,7 @@ Item {
                     font.pointSize: 15
                 }
             }
+
             Rectangle {
                 color: "black"
                 implicitHeight: 30
@@ -149,7 +171,7 @@ Item {
                 MouseArea{
                 anchors.fill: parent
                     onClicked: {
-                        Mpris.players.values[0]?.togglePlaying()
+                        activePlayer?.togglePlaying()
                     }
                 }
                 Text{
@@ -159,6 +181,7 @@ Item {
                     font.pointSize: 15
                 }
             }
+            
             Rectangle {
                 color: "black"
                 implicitHeight: 30
