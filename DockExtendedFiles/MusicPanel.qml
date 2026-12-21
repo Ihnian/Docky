@@ -116,7 +116,7 @@ Item {
                 const players = Mpris.players.values
 
                 for (const player of players) {
-                    if (player.playbackState === MprisPlaybackState.isPlaying) {
+                    if (player.isPlayingz) {
                         return player
                     }
                 }
