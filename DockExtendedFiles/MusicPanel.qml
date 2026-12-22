@@ -195,6 +195,18 @@ Item {
                     font.pointSize: 15
                 }
             }
+            Rectangle {
+                color: "black"
+                implicitHeight: 30
+                implicitWidth: 
+                anchors {
+                    top: parent.top
+                    right: parent.right
+                    topMargin: 10
+
+                    rightMargin: 90
+                }
+            }
         }
     }
 }
