@@ -121,13 +121,7 @@ Item {
                 topMargin: 55
                 margins: 20
             }
-            function activMusic() {
-                var actualmusic = Mpris.players.values
-
-                for (const Players of actualmusic){
-                    console.log(Players.identity)
-                }
-            }
+            property var activeMedia: Mpris.players.values[0]
             Rectangle {
                 color: "black"
                 implicitHeight: 30
@@ -141,7 +135,7 @@ Item {
                 MouseArea{
                 anchors.fill: parent
                     onClicked: {
-                        activePlayer?.next()
+                        buttons.activeMedia.next()
                     }
                 }
                 Text{
@@ -166,7 +160,7 @@ Item {
                 MouseArea{
                 anchors.fill: parent
                     onClicked: {
-                        buttons.activMusic()
+                        buttons.activeMedia.togglePlaying()
                     }
                 }
                 Text{
@@ -191,7 +185,7 @@ Item {
                 MouseArea{
                 anchors.fill: parent
                     onClicked: {
-                        Mpris.players.values[0]?.previous()
+                        buttons.activeMedia.previous()
                     }
                 }
                 Text{
