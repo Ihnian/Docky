@@ -111,17 +111,6 @@ Item {
 
         Rectangle{
             id: buttons
-
-            property var activePlayer: {
-                const players = Mpris.players.values
-
-                for (const player of players) {
-                    if (player.isPlayingz) {
-                        return player
-                    }
-                }
-                return null
-            }
             color: "#BDBDBD"
             implicitHeight: 80
             implicitWidth: 130
@@ -132,7 +121,13 @@ Item {
                 topMargin: 55
                 margins: 20
             }
+            function activMusic() {
+                var actualmusic = Mpris.players.values
 
+                for (const Players of actualmusic){
+                    console.log(Players.identity)
+                }
+            }
             Rectangle {
                 color: "black"
                 implicitHeight: 30
@@ -171,7 +166,7 @@ Item {
                 MouseArea{
                 anchors.fill: parent
                     onClicked: {
-                        activePlayer?.togglePlaying()
+                        buttons.activMusic()
                     }
                 }
                 Text{
