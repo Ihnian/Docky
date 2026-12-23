@@ -198,13 +198,13 @@ Item {
             Rectangle {
                 color: "black"
                 implicitHeight: 30
-                implicitWidth: 
+                implicitWidth: 90
                 anchors {
                     top: parent.top
                     right: parent.right
                     topMargin: 10
 
-                    rightMargin: 90
+                    
                 }
             }
         }
