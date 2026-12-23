@@ -203,7 +203,12 @@ Item {
                     top: parent.top
                     right: parent.right
                     topMargin: 10
-
+                }
+                Text {
+                    anchors.fill: parent
+                    color: "white"
+                    text: buttons.activeMedia.trackTitle
+                    elide: Text.ElideRight
                     
                 }
             }
