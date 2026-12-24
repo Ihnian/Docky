@@ -198,16 +198,33 @@ Item {
             Rectangle {
                 color: "black"
                 implicitHeight: 30
-                implicitWidth: 90
+                implicitWidth: 120
                 anchors {
                     top: parent.top
                     right: parent.right
-                    topMargin: 10
                 }
                 Text {
                     anchors.fill: parent
                     color: "white"
                     text: buttons.activeMedia.trackTitle
+                    elide: Text.ElideRight
+                    
+                }
+            }
+            Rectangle {
+                color: "black"
+                implicitHeight: 15
+                implicitWidth: 120
+                anchors {
+                    top: parent.top
+                    right: parent.right
+
+                    topMargin: 35
+                }
+                Text {
+                    anchors.fill: parent
+                    color: "white"
+                    text: buttons.activeMedia.length
                     elide: Text.ElideRight
                     
                 }
